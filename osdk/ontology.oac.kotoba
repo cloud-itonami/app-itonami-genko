@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-genko
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kamigenkomangaeditor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-genko")
+  (:iri-base "https://itonami.cloud/ns/kami-genko-manga-editor#")
+
+  (class :kami-genko-manga-editor/GenkoManuscript
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-genko-manga-editor/DomainGovernedArtifact])
+    (:primary-key :kami-genko-manga-editor/manuscriptId)
+    (:required [:kami-genko-manga-editor/manuscriptId :kami-genko-manga-editor/title :kami-genko-manga-editor/pageCount :kami-genko-manga-editor/isNormalized])
+    (:invariant "Every GenkoNode must have exactly one parent within the node-tree; cycles are prohibited by would-cycle? validation.")
+    (:meaning "Single source of truth for the manga document structure including pages, nodes, and their hierarchical relationships."))
+
+  (class :kami-genko-manga-editor/GenkoPage
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-genko-manga-editor/DomainGovernedArtifact])
+    (:primary-key :kami-genko-manga-editor/pageId)
+    (:required [:kami-genko-manga-editor/pageId :kami-genko-manga-editor/pageNumber :kami-genko-manga-editor/nodeCount :kami-genko-manga-editor/layoutMode :kami-genko-manga-editor/lastModified :kami-genko-manga-editor/manuscriptId])
+    (:invariant "Oplog entries are append-only and deterministic; replay-oplog must produce identical state to the original sequence.")
+    (:meaning "Oplog-based event-sourcing layer that records and replays document mutations for auditability and state reconstruction."))
+
+  (class :kami-genko-manga-editor/GenkoNode
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-genko-manga-editor/DomainGovernedArtifact])
+    (:primary-key :kami-genko-manga-editor/nodeId)
+    (:required [:kami-genko-manga-editor/nodeId :kami-genko-manga-editor/nodeType :kami-genko-manga-editor/isVisible :kami-genko-manga-editor/depth :kami-genko-manga-editor/nodeData :kami-genko-manga-editor/pageId])
+    (:invariant "Round-trip serialize-deserialize must preserve structural equivalence; normalize is idempotent.")
+    (:meaning "Serialize/deserialize boundary (read-doc/write-doc/normalize) that converts between B2 JSON and internal document representation."))
+
+  (class :kami-genko-manga-editor/GenkoOplogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-genko-manga-editor/DomainGovernedArtifact])
+    (:primary-key :kami-genko-manga-editor/oplogEntryId)
+    (:required [:kami-genko-manga-editor/oplogEntryId :kami-genko-manga-editor/opType :kami-genko-manga-editor/targetNodeId :kami-genko-manga-editor/occurredAt :kami-genko-manga-editor/isReplayable :kami-genko-manga-editor/nodeId])
+    (:invariant "No WebGPU, DOM, or B2/PDS I/O dependencies exist in this repository; all host concerns are delegated via globalThis.KamiGenko.")
+    (:meaning "Boundary between pure cljc logic (this repo) and host-side rendering (WebGPU/DOM/B2 I/O in kami-engine-sdk)."))
+
+  (class :kami-genko-manga-editor/GenkoStoryboard
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-genko-manga-editor/DomainGovernedArtifact])
+    (:primary-key :kami-genko-manga-editor/storyboardId)
+    (:required [:kami-genko-manga-editor/storyboardId :kami-genko-manga-editor/sourcePageId :kami-genko-manga-editor/expressionCount :kami-genko-manga-editor/generatedAt :kami-genko-manga-editor/hasDialogue :kami-genko-manga-editor/pageId])
+    (:invariant "page->storyboard output conforms to the kami.mangaka.expression shared vocabulary; no genko-specific terms leak into the expression layer.")
+    (:meaning "Bridge from genko page structure to kami.mangaka.text / analyzeExpression vocabulary for tone and fukidashi semantics."))
+
+  (class :kami-genko-manga-editor/GenkoTheme
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-genko-manga-editor/DomainGovernedArtifact])
+    (:primary-key :kami-genko-manga-editor/themeId)
+    (:required [:kami-genko-manga-editor/themeId :kami-genko-manga-editor/themeName :kami-genko-manga-editor/paletteSize :kami-genko-manga-editor/isActive :kami-genko-manga-editor/lastUpdated :kami-genko-manga-editor/manuscriptId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A visual theme configuration used by genko_theme for rendering styles and color palettes."))
+
+  (relation :kami-genko-manga-editor/manuscriptContainsPage
+    (:from :kami-genko-manga-editor/GenkoManuscript)
+    (:to :kami-genko-manga-editor/GenkoPage)
+    (:foreign-key :kami-genko-manga-editor/manuscriptId))
+
+  (relation :kami-genko-manga-editor/pageContainsNode
+    (:from :kami-genko-manga-editor/GenkoPage)
+    (:to :kami-genko-manga-editor/GenkoNode)
+    (:foreign-key :kami-genko-manga-editor/pageId))
+
+  (relation :kami-genko-manga-editor/nodeAffectedByOplog
+    (:from :kami-genko-manga-editor/GenkoNode)
+    (:to :kami-genko-manga-editor/GenkoOplogEntry)
+    (:foreign-key :kami-genko-manga-editor/nodeId))
+
+  (relation :kami-genko-manga-editor/pageYieldsStoryboard
+    (:from :kami-genko-manga-editor/GenkoPage)
+    (:to :kami-genko-manga-editor/GenkoStoryboard)
+    (:foreign-key :kami-genko-manga-editor/pageId))
+
+  (relation :kami-genko-manga-editor/manuscriptUsesTheme
+    (:from :kami-genko-manga-editor/GenkoManuscript)
+    (:to :kami-genko-manga-editor/GenkoTheme)
+    (:foreign-key :kami-genko-manga-editor/manuscriptId))
+
+  (action :kami-genko-manga-editor/create-genko-manuscript
+    (:target :kami-genko-manga-editor/GenkoManuscript)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initialize a new manga manuscript document with normalized empty page structure."))
+
+  (action :kami-genko-manga-editor/reorder-genko-nodes
+    (:target :kami-genko-manga-editor/GenkoNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reorder sibling nodes within a page, recording the operation in the oplog."))
+
+  (action :kami-genko-manga-editor/replay-genko-oplog
+    (:target :kami-genko-manga-editor/GenkoOplogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Replay all replayable oplog entries to reconstruct current document state."))
+
+  (action :kami-genko-manga-editor/generate-genko-storyboard
+    (:target :kami-genko-manga-editor/GenkoStoryboard)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Convert a GenkoPage into a storyboard via page->storyboard for expression analysis."))
+
+  (action :kami-genko-manga-editor/activate-genko-theme
+    (:target :kami-genko-manga-editor/GenkoTheme)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set a theme as the active rendering theme for the manuscript."))
+
+)

@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-genko-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiGenko",
+  "ontologySha256": "37f0af0a423ed6c19ff7008bd036bbf75af2029b7ea7fee285dd9b8be9d1de09",
+  "ontologyMetadataSha256": "5d413357879e9b5f4e0c395a2133143bece1d28b25b601a262a7151ddf260092",
+  "sdkTreeSha256": "0f3cc315dd58f24da1a44478ee64afe4d954185098256e0fb673800296f89a8e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a3b8c256f050c676a1c7aafaf5c35c7f8dd2565a812b04aa5c761c715052c348"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "00cd0a16432aa47869e86909bda7bcf47ed53ea29f26156968da9e4320185e52"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8b088654fd93e24a05fb2d130b562f17e8c2cf1202ab782bc5a0003555354eb5"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGenkoTheme.ts",
+      "sha256": "681b14b454c0ba36158d83f428c1aa9c3e61aa4517250648637671c51fd0ef54"
+    },
+    {
+      "path": "sdk/ontology/actions/createGenkoManuscript.ts",
+      "sha256": "cf0d14512d2ba29a724b6e32a38df6a66985ae128e99cb8dc45660333e987edf"
+    },
+    {
+      "path": "sdk/ontology/actions/generateGenkoStoryboard.ts",
+      "sha256": "cd065187d575fec646036d6c0412ce5ff8f109f9af61de0fd20627b815dc915b"
+    },
+    {
+      "path": "sdk/ontology/actions/reorderGenkoNodes.ts",
+      "sha256": "a57b7f2a1534a5ef6cff3bc84eb1a9c3e3c1ee26b6683c766247867a609036f2"
+    },
+    {
+      "path": "sdk/ontology/actions/replayGenkoOplog.ts",
+      "sha256": "4e7563070b0a94f2c632fe39cad37511ceb41331ff4702f19ca25b24a3ceb8d9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1015083122715f95d2c50f03c33dc2878e885a28c87f2c37ed1491d0f66da90c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d9ad6b7acccb855e76cf27cf457088f327519dc7c0c5f73deb34503d1ae0d606"
+    },
+    {
+      "path": "sdk/ontology/objects/GenkoManuscript.ts",
+      "sha256": "fb1a562b104a59906d4309794f509470e438d57c8c5c376bdf81a07e2985b61f"
+    },
+    {
+      "path": "sdk/ontology/objects/GenkoNode.ts",
+      "sha256": "e2d7583d7d9a8b22f5c553c49a292624cd2e6d8e67f089895221fb1569fcda2b"
+    },
+    {
+      "path": "sdk/ontology/objects/GenkoOplogEntry.ts",
+      "sha256": "126efe6e05228d6601134596a22d97d6ed907506609ecfbc197d078aff1e66e5"
+    },
+    {
+      "path": "sdk/ontology/objects/GenkoPage.ts",
+      "sha256": "d5013b9c716f160c8a220d754fba44595a5f5ef36a6adc90d9ae091325d97090"
+    },
+    {
+      "path": "sdk/ontology/objects/GenkoStoryboard.ts",
+      "sha256": "6709b099ebe8a1ab5c027946c7ca1fcd8a0816fad77ed2d4e7d16962af775da7"
+    },
+    {
+      "path": "sdk/ontology/objects/GenkoTheme.ts",
+      "sha256": "cfc561b78e9ee69e5c386a816b15cfdf949f30bebbb3a0de35a71748c29131ed"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
