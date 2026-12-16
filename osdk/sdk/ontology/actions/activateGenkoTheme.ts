@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateGenkoTheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +34,12 @@ export namespace activateGenkoTheme {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,14 +59,8 @@ export namespace activateGenkoTheme {
       nullable: false;
       type: 'boolean';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    manuscriptId: {
-      displayName: 'ManuscriptId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,10 +71,10 @@ export namespace activateGenkoTheme {
       nullable: false;
       type: 'integer';
     };
-    themeId: {
-      displayName: 'ThemeId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     themeName: {
@@ -86,12 +98,18 @@ export namespace activateGenkoTheme {
   };
 
   /**
-   * Set a theme as the active rendering theme for the manuscript.
+   * Set a theme as the active visual theme for a manuscript.
    */
   export interface Params {
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -99,13 +117,11 @@ export namespace activateGenkoTheme {
 
     readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly manuscriptId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly paletteSize: ActionParam.PrimitiveType<'integer'>;
 
-    readonly themeId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly themeName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace activateGenkoTheme {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set a theme as the active rendering theme for the manuscript.
+     * Set a theme as the active visual theme for a manuscript.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateGenkoTheme.Params,
@@ -132,21 +148,23 @@ export namespace activateGenkoTheme {
 }
 
 /**
- * Set a theme as the active rendering theme for the manuscript.
+ * Set a theme as the active visual theme for a manuscript.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} [manuscriptId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} paletteSize
- * @param {ActionParam.PrimitiveType<"string">} themeId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} themeName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace activateGenkoTheme {
 export interface activateGenkoTheme extends ActionDefinition<activateGenkoTheme.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateGenkoTheme';
-    description: 'Set a theme as the active rendering theme for the manuscript.';
+    description: 'Set a theme as the active visual theme for a manuscript.';
     displayName: 'Activate Genko Theme';
     modifiedEntities: {
       GenkoTheme: {

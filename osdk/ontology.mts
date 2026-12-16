@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-genko under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,19 +128,22 @@ export const objGenkoManuscript = defineObject({
   apiName: "GenkoManuscript",
   displayName: "Genko Manuscript",
   pluralDisplayName: "Genko Manuscripts",
-  description: "Top-level manga manuscript document containing pages and metadata, serialized via read-doc/write-doc.",
-  primaryKeyPropertyApiName: "manuscriptId",
-  titlePropertyApiName: "manuscriptId",
+  description: "Top-level manga manuscript document containing ordered pages and metadata.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    manuscriptId: str(),
+    entityId: str(),
     title: str(),
     pageCount: int(),
-    isNormalized: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,21 +153,23 @@ export const objGenkoPage = defineObject({
   apiName: "GenkoPage",
   displayName: "Genko Page",
   pluralDisplayName: "Genko Pages",
-  description: "A single page within a manuscript containing an ordered list of nodes.",
-  primaryKeyPropertyApiName: "pageId",
-  titlePropertyApiName: "pageId",
+  description: "A single page within a manuscript containing ordered nodes.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    pageId: str(),
-    pageNumber: int(),
+    entityId: str(),
+    pageIndex: int(),
     nodeCount: int(),
-    layoutMode: str(),
+    isVisible: bool(),
     lastModified: ts(),
-    manuscriptId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,45 +179,23 @@ export const objGenkoNode = defineObject({
   apiName: "GenkoNode",
   displayName: "Genko Node",
   pluralDisplayName: "Genko Nodes",
-  description: "A node in the page node-tree representing a visual element (panel, speech bubble, tone line, etc.).",
-  primaryKeyPropertyApiName: "nodeId",
-  titlePropertyApiName: "nodeId",
+  description: "A tree node within a page representing a drawing element, panel, or speech bubble.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    nodeId: str(),
+    entityId: str(),
     nodeType: str(),
-    isVisible: bool(),
     depth: int(),
-    nodeData: str(),
-    pageId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGenkoOplogEntry = defineObject({
-  apiName: "GenkoOplogEntry",
-  displayName: "Genko Oplog Entry",
-  pluralDisplayName: "Genko Oplog Entrys",
-  description: "A single event-sourcing entry in the operation log recording a mutation to the document model.",
-  primaryKeyPropertyApiName: "oplogEntryId",
-  titlePropertyApiName: "oplogEntryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    oplogEntryId: str(),
-    opType: str(),
-    targetNodeId: str(),
-    occurredAt: ts(),
-    isReplayable: bool(),
-    nodeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isVisible: bool(),
+    renderOrder: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,21 +205,23 @@ export const objGenkoStoryboard = defineObject({
   apiName: "GenkoStoryboard",
   displayName: "Genko Storyboard",
   pluralDisplayName: "Genko Storyboards",
-  description: "A storyboard representation derived from a page via page->storyboard, bridging to kami.mangaka.text analysis.",
-  primaryKeyPropertyApiName: "storyboardId",
-  titlePropertyApiName: "storyboardId",
+  description: "Narrative storyboard derived from page content via page-to-storyboard transformation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    storyboardId: str(),
-    sourcePageId: str(),
+    entityId: str(),
+    narrativeText: str(),
     expressionCount: int(),
     generatedAt: ts(),
-    hasDialogue: bool(),
-    pageId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isFinalized: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,21 +231,49 @@ export const objGenkoTheme = defineObject({
   apiName: "GenkoTheme",
   displayName: "Genko Theme",
   pluralDisplayName: "Genko Themes",
-  description: "A visual theme configuration used by genko_theme for rendering styles and color palettes.",
-  primaryKeyPropertyApiName: "themeId",
-  titlePropertyApiName: "themeId",
+  description: "Visual theme configuration for manuscript rendering and styling.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    themeId: str(),
+    entityId: str(),
     themeName: str(),
     paletteSize: int(),
     isActive: bool(),
-    lastUpdated: ts(),
-    manuscriptId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGenkoOplogEntry = defineObject({
+  apiName: "GenkoOplogEntry",
+  displayName: "Genko Oplog Entry",
+  pluralDisplayName: "Genko Oplog Entrys",
+  description: "Event-sourcing log entry recording a mutation operation on the document model.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    opType: str(),
+    sequenceNumber: int(),
+    recordedAt: ts(),
+    isReplayed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -242,7 +299,7 @@ export const linkManuscriptContainsPage = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "manuscriptId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkPageContainsNode = defineLink({
@@ -265,30 +322,7 @@ export const linkPageContainsNode = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "pageId",
-});
-
-export const linkNodeAffectedByOplog = defineLink({
-  apiName: "nodeAffectedByOplog",
-  one: {
-    object: objGenkoNode,
-    metadata: {
-      apiName: "oplogEntries",
-      displayName: "oplogEntries",
-      pluralDisplayName: "oplogEntries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGenkoOplogEntry,
-    metadata: {
-      apiName: "affectedNode",
-      displayName: "affectedNode",
-      pluralDisplayName: "affectedNode",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "nodeId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkPageYieldsStoryboard = defineLink({
@@ -311,7 +345,7 @@ export const linkPageYieldsStoryboard = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "pageId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkManuscriptUsesTheme = defineLink({
@@ -328,64 +362,95 @@ export const linkManuscriptUsesTheme = defineLink({
   toMany: {
     object: objGenkoTheme,
     metadata: {
-      apiName: "appliedManuscript",
-      displayName: "appliedManuscript",
-      pluralDisplayName: "appliedManuscript",
+      apiName: "manuscript",
+      displayName: "manuscript",
+      pluralDisplayName: "manuscript",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "manuscriptId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkManuscriptRecordsOplog = defineLink({
+  apiName: "manuscriptRecordsOplog",
+  one: {
+    object: objGenkoManuscript,
+    metadata: {
+      apiName: "oplogEntries",
+      displayName: "oplogEntries",
+      pluralDisplayName: "oplogEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGenkoOplogEntry,
+    metadata: {
+      apiName: "manuscript",
+      displayName: "manuscript",
+      pluralDisplayName: "manuscript",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "genkoMangaEditorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "genkoMangaEditorGovernedRecords",
+      displayName: "genkoMangaEditorGovernedRecords",
+      pluralDisplayName: "genkoMangaEditorGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGenkoManuscript,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "genkoMangaEditorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "genkoMangaEditorDomainItems",
+      displayName: "genkoMangaEditorDomainItems",
+      pluralDisplayName: "genkoMangaEditorDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGenkoManuscript,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionCreateGenkoManuscript = defineCreateObjectAction({
   objectType: objGenkoManuscript,
   apiName: "create-genko-manuscript",
   displayName: "Create Genko Manuscript",
-  description: "Initialize a new manga manuscript document with normalized empty page structure.",
+  description: "Create a new manga manuscript document with initial metadata.",
   status: "active",
   parameterConfiguration: {
-    manuscriptId: reqStr(),
+    entityId: reqStr(),
     title: reqStr(),
     pageCount: reqInt(),
-    isNormalized: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionReorderGenkoNodes = defineCreateObjectAction({
-  objectType: objGenkoNode,
-  apiName: "reorder-genko-nodes",
-  displayName: "Reorder Genko Nodes",
-  description: "Reorder sibling nodes within a page, recording the operation in the oplog.",
-  status: "active",
-  parameterConfiguration: {
-    nodeId: reqStr(),
-    nodeType: reqStr(),
-    isVisible: reqBool(),
-    depth: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionReplayGenkoOplog = defineCreateObjectAction({
-  objectType: objGenkoOplogEntry,
-  apiName: "replay-genko-oplog",
-  displayName: "Replay Genko Oplog",
-  description: "Replay all replayable oplog entries to reconstruct current document state.",
-  status: "active",
-  parameterConfiguration: {
-    oplogEntryId: reqStr(),
-    opType: reqStr(),
-    targetNodeId: reqStr(),
-    occurredAt: reqTs(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,13 +463,32 @@ export const actionGenerateGenkoStoryboard = defineCreateObjectAction({
   objectType: objGenkoStoryboard,
   apiName: "generate-genko-storyboard",
   displayName: "Generate Genko Storyboard",
-  description: "Convert a GenkoPage into a storyboard via page->storyboard for expression analysis.",
+  description: "Derive a storyboard from page content using page-to-storyboard transformation.",
   status: "active",
   parameterConfiguration: {
-    storyboardId: reqStr(),
-    sourcePageId: reqStr(),
+    entityId: reqStr(),
+    narrativeText: reqStr(),
     expressionCount: reqInt(),
     generatedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionReorderGenkoNodes = defineCreateObjectAction({
+  objectType: objGenkoNode,
+  apiName: "reorder-genko-nodes",
+  displayName: "Reorder Genko Nodes",
+  description: "Reorder sibling nodes within a page tree, respecting cycle-detection constraints.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    nodeType: reqStr(),
+    depth: reqInt(),
+    isVisible: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +501,32 @@ export const actionActivateGenkoTheme = defineCreateObjectAction({
   objectType: objGenkoTheme,
   apiName: "activate-genko-theme",
   displayName: "Activate Genko Theme",
-  description: "Set a theme as the active rendering theme for the manuscript.",
+  description: "Set a theme as the active visual theme for a manuscript.",
   status: "active",
   parameterConfiguration: {
-    themeId: reqStr(),
+    entityId: reqStr(),
     themeName: reqStr(),
     paletteSize: reqInt(),
     isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionReplayGenkoOplog = defineCreateObjectAction({
+  objectType: objGenkoOplogEntry,
+  apiName: "replay-genko-oplog",
+  displayName: "Replay Genko Oplog",
+  description: "Replay event-sourced oplog entries to reconstruct document state.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    opType: reqStr(),
+    sequenceNumber: reqInt(),
+    recordedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

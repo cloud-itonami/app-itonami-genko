@@ -17,16 +17,18 @@ import type {
 
 export namespace GenkoStoryboard {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'expressionCount'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'hasDialogue'
-    | 'pageId'
-    | 'sourcePageId'
-    | 'storyboardId'
+    | 'isFinalized'
+    | 'narrativeText'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +37,12 @@ export namespace GenkoStoryboard {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +55,12 @@ export namespace GenkoStoryboard {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +88,27 @@ export namespace GenkoStoryboard {
     /**
      *   property status: active
      *
-     *   display name: 'HasDialogue'
+     *   display name: 'IsFinalized'
      */
-    readonly hasDialogue: $PropType['boolean'] | undefined;
+    readonly isFinalized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PageId'
+     *   display name: 'NarrativeText'
      */
-    readonly pageId: $PropType['string'] | undefined;
+    readonly narrativeText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourcePageId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourcePageId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StoryboardId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly storyboardId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface GenkoStoryboard extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GenkoStoryboard';
-  primaryKeyApiName: 'storyboardId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GenkoStoryboard.ObjectSet;
     props: GenkoStoryboard.Props;
     linksType: GenkoStoryboard.Links;
     strictProps: GenkoStoryboard.StrictProps;
-    requiredProps: 'storyboardId';
+    requiredProps: 'entityId';
     apiName: 'GenkoStoryboard';
-    description: 'A storyboard representation derived from a page via page->storyboard, bridging to kami.mangaka.text analysis.';
+    description: 'Narrative storyboard derived from page content via page-to-storyboard transformation.';
     displayName: 'Genko Storyboard';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface GenkoStoryboard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourcePage: $ObjectMetadata.Link<GenkoPage, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'storyboardId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +190,12 @@ export interface GenkoStoryboard extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +223,27 @@ export interface GenkoStoryboard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasDialogue'
+       *   display name: 'IsFinalized'
        */
-      hasDialogue: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PageId'
+       *   display name: 'NarrativeText'
        */
-      pageId: $PropertyDef<'string', 'nullable', 'single'>;
+      narrativeText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourcePageId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourcePageId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StoryboardId'
+       *   display name: 'RepositoryAnchorId'
        */
-      storyboardId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface GenkoStoryboard extends $ObjectTypeDefinition {
     };
     rid: 'ri.GenkoStoryboard';
     status: 'ACTIVE';
-    titleProperty: 'storyboardId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const GenkoStoryboard = {
   type: 'object',
   apiName: 'GenkoStoryboard',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'storyboardId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GenkoStoryboard',

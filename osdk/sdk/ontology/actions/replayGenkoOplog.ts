@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace replayGenkoOplog {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace replayGenkoOplog {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,28 +47,16 @@ export namespace replayGenkoOplog {
       nullable: false;
       type: 'string';
     };
-    isReplayable: {
-      displayName: 'IsReplayable';
+    isReplayed: {
+      displayName: 'IsReplayed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    nodeId: {
-      displayName: 'NodeId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    occurredAt: {
-      displayName: 'OccurredAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    oplogEntryId: {
-      displayName: 'OplogEntryId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     opType: {
@@ -65,11 +65,23 @@ export namespace replayGenkoOplog {
       nullable: false;
       type: 'string';
     };
-    targetNodeId: {
-      displayName: 'TargetNodeId';
+    recordedAt: {
+      displayName: 'RecordedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    sequenceNumber: {
+      displayName: 'SequenceNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace replayGenkoOplog {
   };
 
   /**
-   * Replay all replayable oplog entries to reconstruct current document state.
+   * Replay event-sourced oplog entries to reconstruct document state.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReplayable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isReplayed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly nodeId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly occurredAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly oplogEntryId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly opType: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetNodeId: ActionParam.PrimitiveType<'string'>;
+    readonly recordedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sequenceNumber: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace replayGenkoOplog {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Replay all replayable oplog entries to reconstruct current document state.
+     * Replay event-sourced oplog entries to reconstruct document state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: replayGenkoOplog.Params,
@@ -132,29 +148,31 @@ export namespace replayGenkoOplog {
 }
 
 /**
- * Replay all replayable oplog entries to reconstruct current document state.
+ * Replay event-sourced oplog entries to reconstruct document state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReplayable]
- * @param {ActionParam.PrimitiveType<"string">} [nodeId]
- * @param {ActionParam.PrimitiveType<"timestamp">} occurredAt
- * @param {ActionParam.PrimitiveType<"string">} oplogEntryId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isReplayed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} opType
- * @param {ActionParam.PrimitiveType<"string">} targetNodeId
+ * @param {ActionParam.PrimitiveType<"timestamp">} recordedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} sequenceNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface replayGenkoOplog extends ActionDefinition<replayGenkoOplog.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'replayGenkoOplog';
-    description: 'Replay all replayable oplog entries to reconstruct current document state.';
+    description: 'Replay event-sourced oplog entries to reconstruct document state.';
     displayName: 'Replay Genko Oplog';
     modifiedEntities: {
       GenkoOplogEntry: {

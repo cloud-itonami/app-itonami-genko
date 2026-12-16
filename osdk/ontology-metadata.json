@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-genko-theme": {
       "apiName": "activate-genko-theme",
-      "description": "Set a theme as the active rendering theme for the manuscript.",
+      "description": "Set a theme as the active visual theme for a manuscript.",
       "displayName": "Activate Genko Theme",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,21 +127,12 @@
           "required": true,
           "typeClasses": []
         },
-        "lastUpdated": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastUpdated",
-          "required": false,
-          "typeClasses": []
-        },
-        "manuscriptId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ManuscriptId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -127,13 +145,13 @@
           "required": true,
           "typeClasses": []
         },
-        "themeId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ThemeId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "themeName": {
@@ -169,7 +187,7 @@
     },
     "create-genko-manuscript": {
       "apiName": "create-genko-manuscript",
-      "description": "Initialize a new manga manuscript document with normalized empty page structure.",
+      "description": "Create a new manga manuscript document with initial metadata.",
       "displayName": "Create Genko Manuscript",
       "operations": [
         {
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -193,6 +220,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -258,22 +294,22 @@
             }
           }
         },
-        "isNormalized": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsNormalized",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
-        "manuscriptId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ManuscriptId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pageCount": {
@@ -283,6 +319,15 @@
           "description": "",
           "displayName": "PageCount",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "title": {
@@ -318,7 +363,7 @@
     },
     "generate-genko-storyboard": {
       "apiName": "generate-genko-storyboard",
-      "description": "Convert a GenkoPage into a storyboard via page->storyboard for expression analysis.",
+      "description": "Derive a storyboard from page content using page-to-storyboard transformation.",
       "displayName": "Generate Genko Storyboard",
       "operations": [
         {
@@ -327,6 +372,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -342,6 +396,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -425,40 +488,40 @@
             }
           }
         },
-        "hasDialogue": {
+        "isFinalized": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HasDialogue",
+          "displayName": "IsFinalized",
           "required": false,
           "typeClasses": []
         },
-        "pageId": {
+        "narrativeText": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PageId",
+          "displayName": "NarrativeText",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sourcePageId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourcePageId",
-          "required": true,
-          "typeClasses": []
-        },
-        "storyboardId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StoryboardId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -485,7 +548,7 @@
     },
     "reorder-genko-nodes": {
       "apiName": "reorder-genko-nodes",
-      "description": "Reorder sibling nodes within a page, recording the operation in the oplog.",
+      "description": "Reorder sibling nodes within a page tree, respecting cycle-detection constraints.",
       "displayName": "Reorder Genko Nodes",
       "operations": [
         {
@@ -494,6 +557,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -518,6 +590,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -592,24 +673,6 @@
           "required": true,
           "typeClasses": []
         },
-        "nodeData": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeData",
-          "required": false,
-          "typeClasses": []
-        },
-        "nodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeId",
-          "required": true,
-          "typeClasses": []
-        },
         "nodeType": {
           "dataType": {
             "type": "string"
@@ -619,12 +682,30 @@
           "required": true,
           "typeClasses": []
         },
-        "pageId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PageId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderOrder": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RenderOrder",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -652,7 +733,7 @@
     },
     "replay-genko-oplog": {
       "apiName": "replay-genko-oplog",
-      "description": "Replay all replayable oplog entries to reconstruct current document state.",
+      "description": "Replay event-sourced oplog entries to reconstruct document state.",
       "displayName": "Replay Genko Oplog",
       "operations": [
         {
@@ -661,6 +742,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -676,6 +766,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -741,31 +840,22 @@
             }
           }
         },
-        "isReplayable": {
+        "isReplayed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReplayable",
+          "displayName": "IsReplayed",
           "required": false,
           "typeClasses": []
         },
-        "nodeId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NodeId",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "occurredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "OccurredAt",
-          "required": true,
           "typeClasses": []
         },
         "opType": {
@@ -777,21 +867,30 @@
           "required": true,
           "typeClasses": []
         },
-        "oplogEntryId": {
+        "recordedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "OplogEntryId",
+          "displayName": "RecordedAt",
           "required": true,
           "typeClasses": []
         },
-        "targetNodeId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetNodeId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sequenceNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SequenceNumber",
           "required": true,
           "typeClasses": []
         },
@@ -820,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-genko under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "GenkoManuscript": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -953,13 +1044,39 @@
           "linkTypeRid": "ri.GenkoManuscript.manuscript-uses-theme.GenkoTheme",
           "objectTypeApiName": "GenkoTheme",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "oplogEntries",
+          "cardinality": "MANY",
+          "displayName": "oplogEntries",
+          "linkTypeRid": "ri.GenkoManuscript.manuscript-records-oplog.GenkoOplogEntry",
+          "objectTypeApiName": "GenkoOplogEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.genko-manga-editor-to-repository-anchor.GenkoManuscript",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.genko-manga-editor-to-canonical-parent.GenkoManuscript",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "GenkoManuscript",
         "datasources": [],
-        "description": "Top-level manga manuscript document containing pages and metadata, serialized via read-doc/write-doc.",
+        "description": "Top-level manga manuscript document containing ordered pages and metadata.",
         "displayName": "Genko Manuscript",
         "icon": {
           "color": "#2D72D2",
@@ -967,8 +1084,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "manuscriptId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenkoManuscript.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -987,6 +1116,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GenkoManuscript.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GenkoManuscript.entityId",
             "status": {
               "type": "active"
             },
@@ -1017,24 +1158,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isNormalized": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsNormalized",
-            "rid": "ri.GenkoManuscript.isNormalized",
+            "displayName": "IsActive",
+            "rid": "ri.GenkoManuscript.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manuscriptId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManuscriptId",
-            "rid": "ri.GenkoManuscript.manuscriptId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenkoManuscript.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1047,6 +1188,18 @@
             },
             "displayName": "PageCount",
             "rid": "ri.GenkoManuscript.pageCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenkoManuscript.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1092,14 +1245,14 @@
         },
         "rid": "ri.GenkoManuscript",
         "status": "ACTIVE",
-        "titleProperty": "manuscriptId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GenkoNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1111,17 +1264,9 @@
           "apiName": "page",
           "cardinality": "ONE",
           "displayName": "page",
-          "foreignKeyPropertyApiName": "pageId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.GenkoPage.page-contains-node.GenkoNode",
           "objectTypeApiName": "GenkoPage",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "oplogEntries",
-          "cardinality": "MANY",
-          "displayName": "oplogEntries",
-          "linkTypeRid": "ri.GenkoNode.node-affected-by-oplog.GenkoOplogEntry",
-          "objectTypeApiName": "GenkoOplogEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1129,7 +1274,7 @@
         "aliases": [],
         "apiName": "GenkoNode",
         "datasources": [],
-        "description": "A node in the page node-tree representing a visual element (panel, speech bubble, tone line, etc.).",
+        "description": "A tree node within a page representing a drawing element, panel, or speech bubble.",
         "displayName": "Genko Node",
         "icon": {
           "color": "#2D72D2",
@@ -1137,8 +1282,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "nodeId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenkoNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1169,6 +1326,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GenkoNode.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GenkoNode.entityId",
             "status": {
               "type": "active"
             },
@@ -1211,30 +1380,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeData": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "NodeData",
-            "rid": "ri.GenkoNode.nodeData",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "nodeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "NodeId",
-            "rid": "ri.GenkoNode.nodeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "nodeType": {
             "dataType": {
               "type": "string"
@@ -1247,12 +1392,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pageId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PageId",
-            "rid": "ri.GenkoNode.pageId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenkoNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderOrder": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RenderOrder",
+            "rid": "ri.GenkoNode.renderOrder",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenkoNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1286,14 +1455,14 @@
         },
         "rid": "ri.GenkoNode",
         "status": "ACTIVE",
-        "titleProperty": "nodeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GenkoOplogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1302,12 +1471,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "affectedNode",
+          "apiName": "manuscript",
           "cardinality": "ONE",
-          "displayName": "affectedNode",
-          "foreignKeyPropertyApiName": "nodeId",
-          "linkTypeRid": "ri.GenkoNode.node-affected-by-oplog.GenkoOplogEntry",
-          "objectTypeApiName": "GenkoNode",
+          "displayName": "manuscript",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GenkoManuscript.manuscript-records-oplog.GenkoOplogEntry",
+          "objectTypeApiName": "GenkoManuscript",
           "status": "ACTIVE"
         }
       ],
@@ -1315,7 +1484,7 @@
         "aliases": [],
         "apiName": "GenkoOplogEntry",
         "datasources": [],
-        "description": "A single event-sourcing entry in the operation log recording a mutation to the document model.",
+        "description": "Event-sourcing log entry recording a mutation operation on the document model.",
         "displayName": "Genko Oplog Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1323,8 +1492,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "oplogEntryId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenkoOplogEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1343,6 +1524,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GenkoOplogEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GenkoOplogEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -1373,36 +1566,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReplayable": {
+          "isReplayed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReplayable",
-            "rid": "ri.GenkoOplogEntry.isReplayable",
+            "displayName": "IsReplayed",
+            "rid": "ri.GenkoOplogEntry.isReplayed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeId",
-            "rid": "ri.GenkoOplogEntry.nodeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "occurredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "OccurredAt",
-            "rid": "ri.GenkoOplogEntry.occurredAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenkoOplogEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1421,24 +1602,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "oplogEntryId": {
+          "recordedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "OplogEntryId",
-            "rid": "ri.GenkoOplogEntry.oplogEntryId",
+            "displayName": "RecordedAt",
+            "rid": "ri.GenkoOplogEntry.recordedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetNodeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetNodeId",
-            "rid": "ri.GenkoOplogEntry.targetNodeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenkoOplogEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sequenceNumber": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SequenceNumber",
+            "rid": "ri.GenkoOplogEntry.sequenceNumber",
             "status": {
               "type": "active"
             },
@@ -1472,14 +1665,14 @@
         },
         "rid": "ri.GenkoOplogEntry",
         "status": "ACTIVE",
-        "titleProperty": "oplogEntryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GenkoPage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1491,7 +1684,7 @@
           "apiName": "manuscript",
           "cardinality": "ONE",
           "displayName": "manuscript",
-          "foreignKeyPropertyApiName": "manuscriptId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.GenkoManuscript.manuscript-contains-page.GenkoPage",
           "objectTypeApiName": "GenkoManuscript",
           "status": "ACTIVE"
@@ -1517,7 +1710,7 @@
         "aliases": [],
         "apiName": "GenkoPage",
         "datasources": [],
-        "description": "A single page within a manuscript containing an ordered list of nodes.",
+        "description": "A single page within a manuscript containing ordered nodes.",
         "displayName": "Genko Page",
         "icon": {
           "color": "#2D72D2",
@@ -1525,8 +1718,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "pageId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenkoPage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1545,6 +1750,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GenkoPage.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GenkoPage.entityId",
             "status": {
               "type": "active"
             },
@@ -1575,36 +1792,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isVisible": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVisible",
+            "rid": "ri.GenkoPage.isVisible",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lastModified": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "LastModified",
             "rid": "ri.GenkoPage.lastModified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "layoutMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LayoutMode",
-            "rid": "ri.GenkoPage.layoutMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "manuscriptId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ManuscriptId",
-            "rid": "ri.GenkoPage.manuscriptId",
             "status": {
               "type": "active"
             },
@@ -1623,24 +1828,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pageId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PageId",
-            "rid": "ri.GenkoPage.pageId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenkoPage.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pageNumber": {
+          "pageIndex": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PageNumber",
-            "rid": "ri.GenkoPage.pageNumber",
+            "displayName": "PageIndex",
+            "rid": "ri.GenkoPage.pageIndex",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenkoPage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1674,14 +1891,14 @@
         },
         "rid": "ri.GenkoPage",
         "status": "ACTIVE",
-        "titleProperty": "pageId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GenkoStoryboard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1693,7 +1910,7 @@
           "apiName": "sourcePage",
           "cardinality": "ONE",
           "displayName": "sourcePage",
-          "foreignKeyPropertyApiName": "pageId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.GenkoPage.page-yields-storyboard.GenkoStoryboard",
           "objectTypeApiName": "GenkoPage",
           "status": "ACTIVE"
@@ -1703,7 +1920,7 @@
         "aliases": [],
         "apiName": "GenkoStoryboard",
         "datasources": [],
-        "description": "A storyboard representation derived from a page via page->storyboard, bridging to kami.mangaka.text analysis.",
+        "description": "Narrative storyboard derived from page content via page-to-storyboard transformation.",
         "displayName": "Genko Storyboard",
         "icon": {
           "color": "#2D72D2",
@@ -1711,8 +1928,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "storyboardId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenkoStoryboard.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1731,6 +1960,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GenkoStoryboard.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GenkoStoryboard.entityId",
             "status": {
               "type": "active"
             },
@@ -1785,48 +2026,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasDialogue": {
+          "isFinalized": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasDialogue",
-            "rid": "ri.GenkoStoryboard.hasDialogue",
+            "displayName": "IsFinalized",
+            "rid": "ri.GenkoStoryboard.isFinalized",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pageId": {
+          "narrativeText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PageId",
-            "rid": "ri.GenkoStoryboard.pageId",
+            "displayName": "NarrativeText",
+            "rid": "ri.GenkoStoryboard.narrativeText",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourcePageId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourcePageId",
-            "rid": "ri.GenkoStoryboard.sourcePageId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenkoStoryboard.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storyboardId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StoryboardId",
-            "rid": "ri.GenkoStoryboard.storyboardId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenkoStoryboard.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1860,14 +2101,14 @@
         },
         "rid": "ri.GenkoStoryboard",
         "status": "ACTIVE",
-        "titleProperty": "storyboardId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GenkoTheme": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1876,10 +2117,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "appliedManuscript",
+          "apiName": "manuscript",
           "cardinality": "ONE",
-          "displayName": "appliedManuscript",
-          "foreignKeyPropertyApiName": "manuscriptId",
+          "displayName": "manuscript",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.GenkoManuscript.manuscript-uses-theme.GenkoTheme",
           "objectTypeApiName": "GenkoManuscript",
           "status": "ACTIVE"
@@ -1889,7 +2130,7 @@
         "aliases": [],
         "apiName": "GenkoTheme",
         "datasources": [],
-        "description": "A visual theme configuration used by genko_theme for rendering styles and color palettes.",
+        "description": "Visual theme configuration for manuscript rendering and styling.",
         "displayName": "Genko Theme",
         "icon": {
           "color": "#2D72D2",
@@ -1897,8 +2138,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "themeId",
+        "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.GenkoTheme.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenkoTheme.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1917,6 +2182,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GenkoTheme.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GenkoTheme.entityId",
             "status": {
               "type": "active"
             },
@@ -1959,24 +2236,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastUpdated",
-            "rid": "ri.GenkoTheme.lastUpdated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "manuscriptId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManuscriptId",
-            "rid": "ri.GenkoTheme.manuscriptId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenkoTheme.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1995,12 +2260,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "themeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ThemeId",
-            "rid": "ri.GenkoTheme.themeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenkoTheme.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2046,57 +2311,179 @@
         },
         "rid": "ri.GenkoTheme",
         "status": "ACTIVE",
-        "titleProperty": "themeId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "genkoMangaEditorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "genkoMangaEditorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.genko-manga-editor-to-repository-anchor.GenkoManuscript",
+          "objectTypeApiName": "GenkoManuscript",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "genkoMangaEditorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "genkoMangaEditorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.genko-manga-editor-to-canonical-parent.GenkoManuscript",
+          "objectTypeApiName": "GenkoManuscript",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiGenko",
-    "description": "Ontology for the genko manga-editor document model covering manuscript pages, node trees, oplog event-sourcing, storyboard conversion, and theme rendering.",
-    "displayName": "Kami Genko Manga Editor Ontology",
+    "description": "Ontology for the kami-genko manga-editor document model covering manuscripts, pages, nodes, storyboards, themes, and event-sourced oplog entries.",
+    "displayName": "Genko Manga Editor Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-genko-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
