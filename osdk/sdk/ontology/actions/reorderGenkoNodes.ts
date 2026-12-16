@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reorderGenkoNodes {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -28,6 +34,12 @@ export namespace reorderGenkoNodes {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,26 +59,26 @@ export namespace reorderGenkoNodes {
       nullable: false;
       type: 'boolean';
     };
-    nodeData: {
-      displayName: 'NodeData';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    nodeId: {
-      displayName: 'NodeId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     nodeType: {
       displayName: 'NodeType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    pageId: {
-      displayName: 'PageId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    renderOrder: {
+      displayName: 'RenderOrder';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,14 +98,18 @@ export namespace reorderGenkoNodes {
   };
 
   /**
-   * Reorder sibling nodes within a page, recording the operation in the oplog.
+   * Reorder sibling nodes within a page tree, respecting cycle-detection constraints.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly depth: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +117,13 @@ export namespace reorderGenkoNodes {
 
     readonly isVisible: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly nodeData?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly nodeId: ActionParam.PrimitiveType<'string'>;
-
     readonly nodeType: ActionParam.PrimitiveType<'string'>;
 
-    readonly pageId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly renderOrder?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace reorderGenkoNodes {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reorder sibling nodes within a page, recording the operation in the oplog.
+     * Reorder sibling nodes within a page tree, respecting cycle-detection constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reorderGenkoNodes.Params,
@@ -132,29 +148,31 @@ export namespace reorderGenkoNodes {
 }
 
 /**
- * Reorder sibling nodes within a page, recording the operation in the oplog.
+ * Reorder sibling nodes within a page tree, respecting cycle-detection constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} depth
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isVisible
- * @param {ActionParam.PrimitiveType<"string">} [nodeData]
- * @param {ActionParam.PrimitiveType<"string">} nodeId
  * @param {ActionParam.PrimitiveType<"string">} nodeType
- * @param {ActionParam.PrimitiveType<"string">} [pageId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [renderOrder]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reorderGenkoNodes extends ActionDefinition<reorderGenkoNodes.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reorderGenkoNodes';
-    description: 'Reorder sibling nodes within a page, recording the operation in the oplog.';
+    description: 'Reorder sibling nodes within a page tree, respecting cycle-detection constraints.';
     displayName: 'Reorder Genko Nodes';
     modifiedEntities: {
       GenkoNode: {

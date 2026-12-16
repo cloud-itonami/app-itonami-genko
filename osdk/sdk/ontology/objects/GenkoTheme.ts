@@ -17,24 +17,38 @@ import type {
 
 export namespace GenkoTheme {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastUpdated'
-    | 'manuscriptId'
+    | 'ontologyVerificationState'
     | 'paletteSize'
-    | 'themeId'
+    | 'repositoryAnchorId'
     | 'themeName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appliedManuscript: $SingleLinkAccessor<GenkoManuscript>;
+    readonly manuscript: $SingleLinkAccessor<GenkoManuscript>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +61,12 @@ export namespace GenkoTheme {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,15 +88,9 @@ export namespace GenkoTheme {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ManuscriptId'
-     */
-    readonly manuscriptId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +100,9 @@ export namespace GenkoTheme {
     /**
      *   property status: active
      *
-     *   display name: 'ThemeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly themeId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface GenkoTheme extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GenkoTheme';
-  primaryKeyApiName: 'themeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GenkoTheme.ObjectSet;
     props: GenkoTheme.Props;
     linksType: GenkoTheme.Links;
     strictProps: GenkoTheme.StrictProps;
-    requiredProps: 'themeId';
+    requiredProps: 'entityId';
     apiName: 'GenkoTheme';
-    description: 'A visual theme configuration used by genko_theme for rendering styles and color palettes.';
+    description: 'Visual theme configuration for manuscript rendering and styling.';
     displayName: 'Genko Theme';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface GenkoTheme extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedManuscript: $ObjectMetadata.Link<GenkoManuscript, false>;
+      manuscript: $ObjectMetadata.Link<GenkoManuscript, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'themeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +196,12 @@ export interface GenkoTheme extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +223,9 @@ export interface GenkoTheme extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ManuscriptId'
-       */
-      manuscriptId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +235,9 @@ export interface GenkoTheme extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ThemeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      themeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface GenkoTheme extends $ObjectTypeDefinition {
     };
     rid: 'ri.GenkoTheme';
     status: 'ACTIVE';
-    titleProperty: 'themeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const GenkoTheme = {
   type: 'object',
   apiName: 'GenkoTheme',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'themeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GenkoTheme',

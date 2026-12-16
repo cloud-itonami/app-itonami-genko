@@ -19,16 +19,18 @@ import type {
 
 export namespace GenkoPage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isVisible'
     | 'lastModified'
-    | 'layoutMode'
-    | 'manuscriptId'
     | 'nodeCount'
-    | 'pageId'
-    | 'pageNumber'
+    | 'ontologyVerificationState'
+    | 'pageIndex'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,6 +41,12 @@ export namespace GenkoPage {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +62,12 @@ export namespace GenkoPage {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -66,21 +80,15 @@ export namespace GenkoPage {
     /**
      *   property status: active
      *
+     *   display name: 'IsVisible'
+     */
+    readonly isVisible: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LastModified'
      */
     readonly lastModified: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LayoutMode'
-     */
-    readonly layoutMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ManuscriptId'
-     */
-    readonly manuscriptId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +98,21 @@ export namespace GenkoPage {
     /**
      *   property status: active
      *
-     *   display name: 'PageId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pageId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PageNumber'
+     *   display name: 'PageIndex'
      */
-    readonly pageNumber: $PropType['integer'] | undefined;
+    readonly pageIndex: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,16 +146,16 @@ export interface GenkoPage extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GenkoPage';
-  primaryKeyApiName: 'pageId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GenkoPage.ObjectSet;
     props: GenkoPage.Props;
     linksType: GenkoPage.Links;
     strictProps: GenkoPage.StrictProps;
-    requiredProps: 'pageId';
+    requiredProps: 'entityId';
     apiName: 'GenkoPage';
-    description: 'A single page within a manuscript containing an ordered list of nodes.';
+    description: 'A single page within a manuscript containing ordered nodes.';
     displayName: 'Genko Page';
     icon: {
       type: 'blueprint';
@@ -150,10 +164,10 @@ export interface GenkoPage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       manuscript: $ObjectMetadata.Link<GenkoManuscript, false>;
@@ -161,9 +175,15 @@ export interface GenkoPage extends $ObjectTypeDefinition {
       storyboards: $ObjectMetadata.Link<GenkoStoryboard, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'pageId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +199,12 @@ export interface GenkoPage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,21 +217,15 @@ export interface GenkoPage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsVisible'
+       */
+      isVisible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LastModified'
        */
       lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LayoutMode'
-       */
-      layoutMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ManuscriptId'
-       */
-      manuscriptId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +235,21 @@ export interface GenkoPage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PageId'
+       *   display name: 'OntologyVerificationState'
        */
-      pageId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PageNumber'
+       *   display name: 'PageIndex'
        */
-      pageNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      pageIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -239,7 +265,7 @@ export interface GenkoPage extends $ObjectTypeDefinition {
     };
     rid: 'ri.GenkoPage';
     status: 'ACTIVE';
-    titleProperty: 'pageId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -249,7 +275,7 @@ export const GenkoPage = {
   type: 'object',
   apiName: 'GenkoPage',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'pageId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GenkoPage',

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GenkoPage } from './GenkoPage.js';
-import type { GenkoOplogEntry } from './GenkoOplogEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,32 @@ import type {
 
 export namespace GenkoNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'depth'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVisible'
-    | 'nodeData'
-    | 'nodeId'
     | 'nodeType'
-    | 'pageId'
+    | 'ontologyVerificationState'
+    | 'renderOrder'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly oplogEntries: GenkoOplogEntry.ObjectSet;
     readonly page: $SingleLinkAccessor<GenkoPage>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +64,12 @@ export namespace GenkoNode {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +88,27 @@ export namespace GenkoNode {
     /**
      *   property status: active
      *
-     *   display name: 'NodeData'
-     */
-    readonly nodeData: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'NodeId'
-     */
-    readonly nodeId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'NodeType'
      */
     readonly nodeType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PageId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pageId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderOrder'
+     */
+    readonly renderOrder: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +142,16 @@ export interface GenkoNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GenkoNode';
-  primaryKeyApiName: 'nodeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GenkoNode.ObjectSet;
     props: GenkoNode.Props;
     linksType: GenkoNode.Links;
     strictProps: GenkoNode.StrictProps;
-    requiredProps: 'nodeId';
+    requiredProps: 'entityId';
     apiName: 'GenkoNode';
-    description: 'A node in the page node-tree representing a visual element (panel, speech bubble, tone line, etc.).';
+    description: 'A tree node within a page representing a drawing element, panel, or speech bubble.';
     displayName: 'Genko Node';
     icon: {
       type: 'blueprint';
@@ -148,19 +160,24 @@ export interface GenkoNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      oplogEntries: $ObjectMetadata.Link<GenkoOplogEntry, true>;
       page: $ObjectMetadata.Link<GenkoPage, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'nodeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +199,12 @@ export interface GenkoNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +223,27 @@ export interface GenkoNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NodeData'
-       */
-      nodeData: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'NodeId'
-       */
-      nodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'NodeType'
        */
       nodeType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PageId'
+       *   display name: 'OntologyVerificationState'
        */
-      pageId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderOrder'
+       */
+      renderOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +259,7 @@ export interface GenkoNode extends $ObjectTypeDefinition {
     };
     rid: 'ri.GenkoNode';
     status: 'ACTIVE';
-    titleProperty: 'nodeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +269,7 @@ export const GenkoNode = {
   type: 'object',
   apiName: 'GenkoNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'nodeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GenkoNode',

@@ -3,6 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GenkoPage } from './GenkoPage.js';
 import type { GenkoTheme } from './GenkoTheme.js';
+import type { GenkoOplogEntry } from './GenkoOplogEntry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,23 +21,35 @@ import type {
 
 export namespace GenkoManuscript {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isNormalized'
-    | 'manuscriptId'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'pageCount'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly oplogEntries: GenkoOplogEntry.ObjectSet;
     readonly pages: GenkoPage.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly themes: GenkoTheme.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +65,12 @@ export namespace GenkoManuscript {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -62,21 +83,27 @@ export namespace GenkoManuscript {
     /**
      *   property status: active
      *
-     *   display name: 'IsNormalized'
+     *   display name: 'IsActive'
      */
-    readonly isNormalized: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManuscriptId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manuscriptId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PageCount'
      */
     readonly pageCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,16 +143,16 @@ export interface GenkoManuscript extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GenkoManuscript';
-  primaryKeyApiName: 'manuscriptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GenkoManuscript.ObjectSet;
     props: GenkoManuscript.Props;
     linksType: GenkoManuscript.Links;
     strictProps: GenkoManuscript.StrictProps;
-    requiredProps: 'manuscriptId';
+    requiredProps: 'entityId';
     apiName: 'GenkoManuscript';
-    description: 'Top-level manga manuscript document containing pages and metadata, serialized via read-doc/write-doc.';
+    description: 'Top-level manga manuscript document containing ordered pages and metadata.';
     displayName: 'Genko Manuscript';
     icon: {
       type: 'blueprint';
@@ -134,19 +161,28 @@ export interface GenkoManuscript extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      oplogEntries: $ObjectMetadata.Link<GenkoOplogEntry, true>;
       pages: $ObjectMetadata.Link<GenkoPage, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       themes: $ObjectMetadata.Link<GenkoTheme, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'manuscriptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -162,6 +198,12 @@ export interface GenkoManuscript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -174,21 +216,27 @@ export interface GenkoManuscript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsNormalized'
+       *   display name: 'IsActive'
        */
-      isNormalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManuscriptId'
+       *   display name: 'OntologyVerificationState'
        */
-      manuscriptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PageCount'
        */
       pageCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,7 +258,7 @@ export interface GenkoManuscript extends $ObjectTypeDefinition {
     };
     rid: 'ri.GenkoManuscript';
     status: 'ACTIVE';
-    titleProperty: 'manuscriptId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -220,7 +268,7 @@ export const GenkoManuscript = {
   type: 'object',
   apiName: 'GenkoManuscript',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'manuscriptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GenkoManuscript',

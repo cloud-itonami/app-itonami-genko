@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GenkoNode } from './GenkoNode.js';
+import type { GenkoManuscript } from './GenkoManuscript.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,32 @@ import type {
 
 export namespace GenkoOplogEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReplayable'
-    | 'nodeId'
-    | 'occurredAt'
-    | 'oplogEntryId'
+    | 'isReplayed'
+    | 'ontologyVerificationState'
     | 'opType'
-    | 'targetNodeId'
+    | 'recordedAt'
+    | 'repositoryAnchorId'
+    | 'sequenceNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedNode: $SingleLinkAccessor<GenkoNode>;
+    readonly manuscript: $SingleLinkAccessor<GenkoManuscript>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +58,12 @@ export namespace GenkoOplogEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -62,27 +76,15 @@ export namespace GenkoOplogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsReplayable'
+     *   display name: 'IsReplayed'
      */
-    readonly isReplayable: $PropType['boolean'] | undefined;
+    readonly isReplayed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OccurredAt'
-     */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OplogEntryId'
-     */
-    readonly oplogEntryId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +94,21 @@ export namespace GenkoOplogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'TargetNodeId'
+     *   display name: 'RecordedAt'
      */
-    readonly targetNodeId: $PropType['string'] | undefined;
+    readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SequenceNumber'
+     */
+    readonly sequenceNumber: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface GenkoOplogEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GenkoOplogEntry';
-  primaryKeyApiName: 'oplogEntryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GenkoOplogEntry.ObjectSet;
     props: GenkoOplogEntry.Props;
     linksType: GenkoOplogEntry.Links;
     strictProps: GenkoOplogEntry.StrictProps;
-    requiredProps: 'oplogEntryId';
+    requiredProps: 'entityId';
     apiName: 'GenkoOplogEntry';
-    description: 'A single event-sourcing entry in the operation log recording a mutation to the document model.';
+    description: 'Event-sourcing log entry recording a mutation operation on the document model.';
     displayName: 'Genko Oplog Entry';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface GenkoOplogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedNode: $ObjectMetadata.Link<GenkoNode, false>;
+      manuscript: $ObjectMetadata.Link<GenkoManuscript, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'oplogEntryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +193,12 @@ export interface GenkoOplogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -185,27 +211,15 @@ export interface GenkoOplogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReplayable'
+       *   display name: 'IsReplayed'
        */
-      isReplayable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isReplayed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeId'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OccurredAt'
-       */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OplogEntryId'
-       */
-      oplogEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +229,21 @@ export interface GenkoOplogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetNodeId'
+       *   display name: 'RecordedAt'
        */
-      targetNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SequenceNumber'
+       */
+      sequenceNumber: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface GenkoOplogEntry extends $ObjectTypeDefinition {
     };
     rid: 'ri.GenkoOplogEntry';
     status: 'ACTIVE';
-    titleProperty: 'oplogEntryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const GenkoOplogEntry = {
   type: 'object',
   apiName: 'GenkoOplogEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'oplogEntryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GenkoOplogEntry',
